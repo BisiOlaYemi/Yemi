@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 const experiences = [
   {
     title: 'Senior AI Engineer',
-    company: 'Conclusion',
-    period: 'Oct 2025 - Present',
+    company: 'Neotalent Conclusion',
+    period: 'Oct 2026 - Present',
     description: 'Building AI-powered solutions as a Senior AI Engineer.'
   },
   {
