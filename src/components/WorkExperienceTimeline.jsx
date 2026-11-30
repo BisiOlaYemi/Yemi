@@ -9,7 +9,7 @@ const experiences = [
   },
   {
     title: 'Full Stack Engineer',
-    company: 'Nobroker Real Tech',
+    company: 'Singlelist Real Estate',
     period: 'Aug 2025 - Oct 2025',
     description: 'Developed full-stack solutions with a focus on AI-powered applications.'
   },
