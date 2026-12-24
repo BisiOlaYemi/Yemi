@@ -4,13 +4,13 @@ const experiences = [
   {
     title: 'Senior AI Engineer',
     company: 'Neotalent Conclusion',
-    period: 'Oct 2026 - Present',
+    period: 'Sept 2026 - Present',
     description: 'Building AI-powered solutions as a Senior AI Engineer.'
   },
   {
-    title: 'Full Stack Engineer',
+    title: 'AI Full Stack Engineer',
     company: 'Singlelist Real Estate',
-    period: 'Aug 2025 - Oct 2025',
+    period: 'Aug 2025 - Sept 2025',
     description: 'Developed full-stack solutions with a focus on AI-powered applications.'
   },
   {
