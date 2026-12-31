@@ -14,6 +14,8 @@ const suggestedQuestions = [
   'What technologies does Yemi use?',
 ];
 
+const unavailable = 'The assistant is temporarily unavailable. Please try again in a moment.';
+
 async function readChatStream(response, onToken) {
   if (!response.body) {
     throw new Error('Your browser could not read the assistant response stream.');
@@ -33,7 +35,7 @@ async function readChatStream(response, onToken) {
     if (!data) return;
 
     const payload = JSON.parse(data);
-    if (payload.error) throw new Error(payload.error);
+    if (payload.error) throw new Error('The reply was interrupted. Please try again.');
     if (typeof payload.token === 'string') onToken(payload.token);
     if (payload.done) completed = true;
   };
@@ -100,15 +102,15 @@ export default function AiChat() {
           content: text,
         })) }),
       });
-      if (!response.ok) {
-        const result = await response.json();
-        throw new Error(result.error || 'The assistant could not answer right now.');
-      }
-
       const contentType = response.headers.get('content-type') || '';
-      if (!contentType.includes('text/event-stream')) {
-        throw new Error('The chat service did not return a streaming response. Please try again.');
+      if (!response.ok) {
+        if (response.status === 400 || response.status === 413) {
+          throw new Error('Please shorten your message and try again.');
+        }
+        if (response.status === 429) throw new Error('The assistant is busy. Please try again later.');
+        throw new Error(unavailable);
       }
+      if (!contentType.includes('text/event-stream')) throw new Error(unavailable);
 
       await readChatStream(response, (token) => {
         setMessages((current) => {
@@ -131,7 +133,7 @@ export default function AiChat() {
         const lastMessage = updated[updated.length - 1];
         const errorMessage = {
           role: 'assistant',
-          content: error.message || 'Could not connect to the assistant. Please try again.',
+          content: error instanceof SyntaxError || error instanceof TypeError ? unavailable : error.message,
           error: true,
         };
         if (lastMessage?.role === 'assistant' && lastMessage.streaming) {

@@ -1081,9 +1081,9 @@ body {
   }
 
   .profile-chat__message--error {
-    border-color: #f3c2bf;
-    background: #fff4f2;
-    color: #8a2822;
+    border-color: #d7c2fa;
+    background: #f7f3ff;
+    color: #5620a8;
   }
 
   .profile-chat__retry {
@@ -1092,7 +1092,7 @@ body {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #8a2822;
+    color: #5620a8;
     font-weight: 700;
     text-decoration: underline;
     cursor: pointer;

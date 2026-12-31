@@ -1,0 +1,119 @@
+#music {
+  background: var(--ink);
+  color: white;
+  min-height: calc(100svh - var(--nav));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.music-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+  padding: clamp(36px, 6svh, 80px) var(--pad);
+  font-size: clamp(21px, 2vw, 30px);
+  font-weight: 600;
+}
+.music-copy .display {
+  font-size: min(10vw, 15svh);
+  margin-top: 10px;
+}
+.sound-options {
+  font:
+    400 20px/1.5 'Hanken Grotesk Variable',
+    sans-serif;
+  max-width: 390px;
+}
+.sound-options p {
+  margin-top: 18px;
+}
+.sound-options p + p {
+  color: #b6b2be;
+}
+.sound-options button {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border: 1px solid #827e88;
+  border-radius: 30px;
+  margin-right: 8px;
+}
+.sound-options button[aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+}
+.piano {
+  position: relative;
+  display: flex;
+  perspective: 1200px;
+  height: clamp(190px, 39svh, 480px);
+  touch-action: none;
+  user-select: none;
+}
+.piano button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(#e9e6e2, white 18%);
+  color: #686460;
+  margin: 0 1px;
+  padding-bottom: 20px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: inset 0 -10px #d8d4cf;
+  font-size: 18px;
+  font-weight: 600;
+  transform-origin: top;
+  transition: transform 0.15s;
+}
+.piano .sharp {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  translate: -50%;
+  width: 5.7%;
+  height: 57%;
+  margin: 0;
+  color: #ddd;
+  background: linear-gradient(#302e2c, #0b0b0b);
+  box-shadow:
+    inset 0 -12px #393635,
+    0 8px 16px #0005;
+  font-size: 16px;
+}
+.piano button[data-playing] {
+  background: var(--accent);
+  color: white;
+  box-shadow: inset 0 -4px #461196;
+  transform: rotateX(-7deg);
+  transition-duration: 30ms;
+}
+.piano button:focus-visible {
+  outline: 3px solid #b78aff;
+  outline-offset: -5px;
+}
+@media (max-width: 900px) {
+  .music-copy {
+    flex-direction: column;
+    align-items: start;
+    gap: 24px;
+  }
+  .music-copy .display {
+    font-size: 16vw;
+  }
+  .sound-options {
+    font-size: 18px;
+  }
+  .sound-options button {
+    padding: 6px 12px;
+  }
+  .piano {
+    height: 270px;
+    touch-action: pan-y;
+  }
+  .piano .sharp {
+    width: 6.7%;
+    font-size: 13px;
+  }
+}

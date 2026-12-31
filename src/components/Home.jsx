@@ -1,110 +1,103 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import 'tailwindcss/tailwind.css';
-import devyemi from '../assets/devyemi.png';
-import MainLayout from './Layouts/MainLayouts';
-import DeveloperProfile from './DeveloperProfile';
-import WorkExperienceTimeline from './WorkExperienceTimeline';
-import AiChat from './AiChat';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { FiArrowLeft, FiArrowRight, FiFolder, FiCode } from 'react-icons/fi';
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import './portfolio.css';
 
-const outerOrbitSkills = [
-  { name: 'AWS', x: 50, y: 8 },
-  { name: 'Docker', x: 80, y: 20 },
-  { name: 'React', x: 90, y: 50 },
-  { name: 'TypeScript', x: 80, y: 80 },
-  { name: 'Node.js', x: 50, y: 92 },
-  { name: 'PostgreSQL', x: 20, y: 80 },
-  { name: 'Python', x: 10, y: 50 },
-  { name: 'Next.js', x: 20, y: 20 },
-];
+export function Face({ machine = false }) {
+  return <span aria-hidden="true" className={machine ? 'face robot' : 'face'} />;
+}
 
-const innerOrbitSkills = [
-  { name: 'NestJS', x: 65, y: 14 },
-  { name: 'MongoDB', x: 86, y: 65 },
-  { name: 'FastAPI', x: 35, y: 86 },
-  { name: 'GCP', x: 14, y: 35 },
-];
-
-function TechOrbit({ skills, className }) {
+export function Brand() {
   return (
-    <div className={`tech-orbit ${className}`} aria-label="Technology stack">
-      <div className="tech-orbit__track" aria-hidden="true" />
-      <div className="tech-orbit__rotation">
-        {skills.map((skill) => (
-          <span
-            className="tech-orbit__position"
-            key={skill.name}
-            style={{ left: `${skill.x}%`, top: `${skill.y}%` }}
-          >
-            <span className="tech-orbit__label">{skill.name}</span>
-          </span>
-        ))}
-      </div>
-    </div>
+    <Link className="badge" to="/" aria-label="Yemi Ogunrinde home">
+      <span>
+        <Face />
+        <small>YEMI OG</small>
+      </span>
+      <b>Yemi Ogunrinde</b>
+    </Link>
   );
 }
 
 export default function Home() {
+  const [side, setSide] = useState('');
+  const navigate = useNavigate();
+  useEffect(() => {
+    function choose(event) {
+      if (event.key === 'ArrowLeft') setSide('human');
+      if (event.key === 'ArrowRight') setSide('techie');
+      if (event.key === 'Escape') setSide('');
+      if (event.key === 'Enter' && side && event.target === document.body) navigate('/' + side);
+    }
+    window.addEventListener('keydown', choose);
+    return () => window.removeEventListener('keydown', choose);
+  }, [side, navigate]);
+
   return (
-    <MainLayout>
-      <main>
-        <section className="profile-hero">
-          <div className="profile-hero__content">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="profile-hero__eyebrow">
-                <span aria-hidden="true" />
-                Senior Software Engineer
-              </p>
-              <h1 className="profile-hero__title">Yemi Ogunrinde</h1>
-              <p className="profile-hero__subtitle">
-                I build thoughtful, reliable software from idea to launch.
-              </p>
-              <p className="profile-hero__description">
-                I partner with teams to turn complex problems into useful products,
-                bringing together polished user experiences, dependable backend
-                systems, and cloud infrastructure.
-              </p>
-              <div className="profile-hero__actions">
-                <Link className="profile-hero__button profile-hero__button--primary" to="/Contact">
-                  Let&apos;s work together <span aria-hidden="true">-&gt;</span>
-                </Link>
-                <a
-                  className="profile-hero__button profile-hero__button--secondary"
-                  href="https://github.com/BisiOlaYemi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </motion.div>
+    <main className="folio gateway" data-side={side}>
+      <h1 className="sr-only">Which side of me do you meet first?</h1>
+      {['human', 'techie'].map((name, i) => (
+        <div key={name} className={'pane ' + name}>
+          <Face machine={!!i} />
+          {i ? <span className="tagline">Senior Software & AI Engineer</span> : <Brand />}
+          <div className="display question" aria-hidden="true">
+            {i ? (
+              <>
+                Do you
+                <br />
+                <em>meet</em>
+                <br />
+                first?
+              </>
+            ) : (
+              <>
+                Which
+                <br />
+                side
+                <br />
+                of me
+              </>
+            )}
           </div>
-
-          <motion.div
-            className="profile-hero__visual"
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
+          <section
+            className="choice"
+            onMouseEnter={() => setSide(name)}
+            onMouseLeave={() => setSide('')}
           >
-            <div className="profile-orbit" role="img" aria-label="Yemi's profile surrounded by technology stacks">
-              <TechOrbit skills={outerOrbitSkills} className="tech-orbit--outer" />
-              <TechOrbit skills={innerOrbitSkills} className="tech-orbit--inner" />
-              <div className="profile-orbit__portrait">
-                <img src={devyemi} alt="Yemi Ogunrinde" />
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
-        <DeveloperProfile />
-        <WorkExperienceTimeline />
-        <AiChat />
-      </main>
-    </MainLayout>
+            <h2 className="display">{name}</h2>
+            <p>
+              {i
+                ? 'Explore my stack, projects and services from the command line.'
+                : 'Meet the person behind the products, from Lisbon to your screen.'}
+            </p>
+            <Link
+              className="pill"
+              to={'/' + name}
+              onFocus={() => setSide(name)}
+              onBlur={() => setSide('')}
+            >
+              <span>{i ? <FiCode /> : <FiFolder />}</span>
+              <strong>{i ? 'Open the workspace' : 'View the portfolio'}</strong>
+              <b>{name}</b>
+            </Link>
+          </section>
+        </div>
+      ))}
+      <div className="arrows">
+        {['human', 'techie'].map((name, i) => (
+          <button
+            key={name}
+            aria-label={'Preview ' + name}
+            aria-pressed={side === name}
+            onClick={() => setSide(side === name ? '' : name)}
+          >
+            {i ? <FiArrowRight /> : <FiArrowLeft />}
+          </button>
+        ))}
+      </div>
+    </main>
   );
 }

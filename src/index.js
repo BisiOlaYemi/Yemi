@@ -1,22 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './index.css';
 import App from './App';
-import ProjectList from './components/ProjectList';
-import Contact from './components/Files/Contact';
-import Projects from './components/Files/Projects';
+import Portfolio from './components/Portfolio';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <Router>
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/ProjectList" element={<ProjectList />} />
-        <Route path="/Contact" element={<Contact />} />
-        <Route path="/projects" element={<Projects />} />
-      </Routes>
-  </Router>
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<App />} />
+      <Route path="/human" element={<Portfolio key="human" />} />
+      <Route path="/techie" element={<Portfolio key="techie" tech />} />
+      <Route path="/Contact" element={<Navigate to="/human#contact" replace />} />
+      <Route path="/projects" element={<Navigate to="/human#projects" replace />} />
+      <Route path="/ProjectList" element={<Navigate to="/human#projects" replace />} />
+    </Routes>
+  </BrowserRouter>,
 );
-
-

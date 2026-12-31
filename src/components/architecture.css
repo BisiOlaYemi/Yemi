@@ -1,0 +1,159 @@
+.architecture {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 2%;
+  align-items: center;
+  padding: 12px var(--pad) 24px;
+  min-height: calc(100svh - var(--nav) - var(--term));
+  border-top: 1px solid var(--rule);
+}
+.project-index h2,
+.drawing small {
+  font: 14px var(--mono);
+  color: var(--muted);
+}
+.project-index h2 {
+  margin-bottom: 20px;
+}
+.project-options {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.project-options .display {
+  text-align: left;
+  color: #96928e;
+  font-size: clamp(25px, min(3.2vw, 5.25svh), 64px);
+  transition:
+    color 0.25s,
+    translate 0.25s;
+}
+.project-options button:hover {
+  color: #bb91ff;
+}
+.project-options button[aria-pressed='true'] {
+  color: white;
+  translate: 12px;
+}
+.project-index p {
+  margin: 20px 0 12px;
+  font-size: 19px;
+}
+.project-index a {
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.drawing {
+  width: 100%;
+  min-width: 0;
+}
+.diagram {
+  position: relative;
+  container-type: inline-size;
+  max-width: calc((100svh - var(--nav) - var(--term) - 72px) * 1.38);
+  margin: auto;
+  animation: arrive 0.4s ease-out;
+}
+.diagram > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.slab {
+  --top: #211f20;
+  --rim: #5c5753;
+  --side: #151414;
+}
+.slab.ivory {
+  --top: #fffaf6;
+  --rim: white;
+  --side: #bab5ae;
+}
+.slab.purple {
+  --top: var(--accent);
+  --rim: #c5a5ff;
+  --side: #471790;
+}
+.diagram figcaption div {
+  position: absolute;
+}
+.diagram figcaption div:nth-child(1) {
+  left: 1%;
+  top: 74%;
+}
+.diagram figcaption div:nth-child(2) {
+  left: 65%;
+  top: 12%;
+}
+.diagram figcaption div:nth-child(3) {
+  right: 0;
+  top: 74%;
+}
+.diagram figcaption div:nth-child(4) {
+  left: 66%;
+  top: 89%;
+}
+.diagram b.display {
+  display: block;
+  font-size: clamp(18px, 3cqw, 38px);
+}
+.diagram span {
+  color: var(--muted);
+  font-size: max(14px, 2cqw);
+}
+.drawing small {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+.signal {
+  stroke-dasharray: 13 20;
+  animation: data-flow 0.8s linear infinite;
+}
+@keyframes data-flow {
+  to {
+    stroke-dashoffset: -33;
+  }
+}
+.floating-chip {
+  animation: chip-lift 3s ease-in-out infinite;
+}
+@keyframes chip-lift {
+  50% {
+    transform: translateY(10px);
+  }
+}
+@media (max-width: 900px) {
+  .architecture {
+    display: block;
+    padding-block: 38px;
+  }
+  .project-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .project-options button[aria-pressed='true'] {
+    translate: 0;
+    color: var(--accent-text);
+  }
+  .diagram {
+    max-width: 620px;
+    margin-top: 32px;
+  }
+  .diagram figcaption {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .diagram figcaption div {
+    position: static;
+  }
+  .diagram b.display {
+    font-size: 23px;
+  }
+}
