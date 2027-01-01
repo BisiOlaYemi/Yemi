@@ -25,7 +25,7 @@ const experiences = [
     description: 'Crafted multiple endpoints aimed at performing end-to-end functionality of a smart restaurant application using Nest.js and ORM.'
   },
   {
-    title: 'Software Engineer',
+    title: 'Full Stack Engineer',
     company: 'Careerhaven',
     period: '2022 - 2023',
     description: 'Developed front-end components using JavaScript (Next.js, React.js) using TypeScript. Designed and implemented back-end services using Node.js.'
@@ -35,6 +35,12 @@ const experiences = [
     company: 'Readycars NG',
     period: '2020 - 2022',
     description: 'Facilitated the creation of user stories and web development lifecycle, with subsequent hands-on deliverables of a Car hire application for the company.'
+  },
+  {
+    title: 'Backend Developer',
+    company: 'Lidya Finance NG',
+    period: '2018 - 2020',
+    description: 'Developed and maintained scalable backend services for a secure and flexible credit infrastructure.'
   }
 ];
 
