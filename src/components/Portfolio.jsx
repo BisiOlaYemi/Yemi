@@ -200,7 +200,10 @@ export default function Portfolio({ tech = false }) {
               databases and cloud infrastructure behind it.
             </p>
             <p>
-              My work spans car hire, HR and AI tools that help people find answers in documents.
+              My work spans AI that help people find answers in documents. Fintech, car hailing, e-commerce and real estate, and I’m always looking for new challenges to solve with software.
+            </p>
+            <p>
+              I’m currently building AI-powered solutions as a Senior AI Engineer at Neotalent Conclusion.
             </p>
             <AiChat />
           </div>
